@@ -10,49 +10,77 @@ import zbirke.Stack;
  * Zahtevnost: push, pop, top, get, set, clear O(1); contains, toString O(n), kjer je n število elementov.
  */
 public class ArrayStack<T> implements Stack<T> {
-    // TODO: atributi
+    private T[] elementi;
+    private int size;
 
     public ArrayStack(int capacity) {
-        // TODO
+        elementi = new Object[capacity];
+        size = 0;
     }
 
     // ---- Collection ----
 
     /** Ali je zbirka prazna? */
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("TODO");
+        if size == 0{
+            return True;
+        }
+        return False;
     }
 
     /** Ali je zbirka polna (število elementov je doseglo kapaciteto)? */
     public boolean isFull() {
-        throw new UnsupportedOperationException("TODO");
+        if size == elementi.lenght{
+            return True;
+        }
+        return False;
     }
 
     /** Vrne število elementov v zbirki. */
     public int count() {
-        throw new UnsupportedOperationException("TODO");
+        return size;
     }
 
     /** Izprazni zbirko. */
     public void clear() {
-        throw new UnsupportedOperationException("TODO");
+        for (int i = 0; i < size; i++) {
+        elementi[i] = null;
+        }
+        size = 0;
+
     }
 
     /** Ali zbirka vsebuje element x (pri slovarju: ključ x)? */
     public boolean contains(T x) {
-        throw new UnsupportedOperationException("TODO");
+        for (int i = 0; i < size; i++) {
+            if (elementi[i].equals(x)) {
+            return true;
+            }
+        }
+        return false;
+}
     }
 
     /** Vrne vsebino zbirke kot niz, elementi so ločeni s presledkom (za izpis in razhroščevanje). */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        String s = "";
+        for (int i = 0; i < size; i++) {
+            if (i > 0) {
+                s = s + " ";
+            }
+            s = s + elementi[i];
+        }
+        return s;
     }
 
     // ---- Indexed ----
 
     /** Vrne element na indeksu i. Za neveljaven indeks (negativen ali vsaj count()) sproži CollectionException. */
     public T get(int i) throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+            if (i < 0 || i >= size) {
+        throw new CollectionException("neveljaven indeks");
+        }
+        return elementi[i];
     }
 
     /** Element na indeksu i zamenja z x. Za neveljaven indeks (negativen ali vsaj count()) sproži CollectionException. */
