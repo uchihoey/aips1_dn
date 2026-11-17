@@ -14,7 +14,7 @@ public class ArrayStack<T> implements Stack<T> {
     private int size;
 
     public ArrayStack(int capacity) {
-        elementi = new Object[capacity];
+        elementi = (T())new Object[capacity];
         size = 0;
     }
 
@@ -22,15 +22,15 @@ public class ArrayStack<T> implements Stack<T> {
 
     /** Ali je zbirka prazna? */
     public boolean isEmpty() {
-        if size == 0{
-            return True;
+        if (size == 0){
+            return true;
         }
-        return False;
+        return false;
     }
 
     /** Ali je zbirka polna (število elementov je doseglo kapaciteto)? */
     public boolean isFull() {
-        if size == elementi.lenght{
+        if (size == elementi.length){
             return True;
         }
         return False;
@@ -58,7 +58,7 @@ public class ArrayStack<T> implements Stack<T> {
             }
         }
         return false;
-}
+
     }
 
     /** Vrne vsebino zbirke kot niz, elementi so ločeni s presledkom (za izpis in razhroščevanje). */
@@ -77,31 +77,55 @@ public class ArrayStack<T> implements Stack<T> {
 
     /** Vrne element na indeksu i. Za neveljaven indeks (negativen ali vsaj count()) sproži CollectionException. */
     public T get(int i) throws CollectionException {
-            if (i < 0 || i >= size) {
-        throw new CollectionException("neveljaven indeks");
+        if (i < 0 || i >= size) {
+            throw new CollectionException("neveljaven indeks");
         }
         return elementi[i];
     }
 
     /** Element na indeksu i zamenja z x. Za neveljaven indeks (negativen ali vsaj count()) sproži CollectionException. */
     public void set(int i, T x) throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        if (i < 0 || i >= size) {
+            throw new CollectionException("neveljaven indeks");
+        }
+        elementi[i] = x;
+
+        
     }
 
     // ---- Stack ----
 
     /** Doda x na vrh sklada. Če je sklad poln, sproži CollectionException. */
     public void push(T x) throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        if (isFull()) {
+            throw new CollectionException("sklad je poln");
+        }
+        elementi[size] = x;
+        size++;
     }
 
     /** Odstrani in vrne vrh sklada. Če je sklad prazen, sproži CollectionException. */
     public T pop() throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        if(isEmpty()){
+            throw new CollectionException("sklad je prazen");
+        }
+        size--;
+        T vrh = elemnti[size];
+        elementi[size]= null;
+        return vrh;
+
     }
 
     /** Vrne vrh sklada brez odstranitve. Če je sklad prazen, sproži CollectionException. */
     public T top() throws CollectionException {
-        throw new UnsupportedOperationException("TODO");
+        public T pop() throws CollectionException {
+        if(isEmpty()){
+            throw new CollectionException("sklad je prazen");
+        }
+
+        return elementi[size - 1];
+
+    }
+
     }
 }

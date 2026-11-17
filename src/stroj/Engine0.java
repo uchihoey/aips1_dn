@@ -76,8 +76,131 @@ public class Engine0 {
                 stack.push(String.valueOf(x + y));
                 return true;
             }
-            // TODO: dodajte preostale ukaze iz Naloga0
-            // (preostali ukazi)
+            case "pop": {
+                stack.pop();
+                return true;\
+            }
+            case "over": {
+                String y = stack.pop(), x = stack.pop();
+                stack.push(x);
+                stack.push(y);
+                stack.push(x);
+                return true;
+            }
+            case "rot": {
+                String z = stack.pop(), y = stack.pop(), x = stack.pop();
+                stack.push(y);
+                stack.push(z);
+                stack.push(x);
+                return true;
+            }
+            case "char": {
+                int x = popInt();
+                stack.push(String.valueOf((char) x));
+                return true;
+            }
+            case "strlen": {
+                String x = stack.pop();
+                stack.push(String.valueOf(x.length()));
+                return true;
+            }
+            case "strcat": {
+                String y = stack.pop(), x = stack.pop();
+                stack.push(x + y);
+                return true;
+            }
+            case "strcmp": {
+                String y = stack.pop(), x = stack.pop();
+                stack.push(String.valueOf(Integer.signum(x.compareTo(y))));
+                return true;
+            
+            }   
+            case "-": {
+                int y = popInt(), x = popInt();
+                stack.push(String.valueOf(x - y));
+                return true; 
+            }   
+            case "*": {
+                int y = popInt(), x = popInt();
+                stack.push(String.valueOf(x * y));
+                return true; 
+            }
+            case "/": {
+                int y = popInt(), x = popInt();
+                stack.push(String.valueOf(x / y));
+                return true; 
+            }
+            case "%": {
+                int y = popInt(), x = popInt();
+                stack.push(String.valueOf(x % y));
+                return true; 
+            }
+            case "<": {
+                int y = popInt(), x = popInt();
+                if (x < y) {
+                    stack.push("1");
+                } else {
+                    stack.push("0");
+                }
+            }
+            case ">": {
+                int y = popInt(), x = popInt();
+                if (x > y) {
+                    stack.push("1");
+                } else {
+                    stack.push("0");
+                }
+            }
+            case "<=": {
+                int y = popInt(), x = popInt();
+                if (x <= y) {
+                    stack.push("1");
+                } else {
+                    stack.push("0");
+                }
+            }
+            case ">=": {
+                int y = popInt(), x = popInt();
+                if (x >= y) {
+                    stack.push("1");
+                } else {
+                    stack.push("0");
+                }
+            }
+            case "==": {
+                int y = popInt(), x = popInt();
+                if (x == y) {
+                    stack.push("1");
+                } else {
+                    stack.push("0");
+                }
+            }
+            case "not": {
+                int x = popInt();
+                if (x == 0) {
+                    stack.push("1");
+                } else {
+                    stack.push("0");
+                }
+            }
+            case "spc": {
+                stack.push(" ");
+                return true;
+            }
+            case "nl": {
+                stack.push("\n");
+                return true;
+            }
+            case "echo": {
+                System.out.print(stack.pop());
+                return true;
+            }
+            case "dump": {
+                System.out.println(stack);
+                return true;
+            }
+
+
             default:
                 return false;
         }
