@@ -12,9 +12,9 @@ import zbirke.Stack;
 public class ArrayStack<T> implements Stack<T> {
     private T[] elementi;
     private int size;
-
+    @SuppressWarnings("unchecked")
     public ArrayStack(int capacity) {
-        elementi = (T())new Object[capacity];
+        elementi = (T[]) new Object[capacity];
         size = 0;
     }
 
@@ -31,9 +31,9 @@ public class ArrayStack<T> implements Stack<T> {
     /** Ali je zbirka polna (število elementov je doseglo kapaciteto)? */
     public boolean isFull() {
         if (size == elementi.length){
-            return True;
+            return true;
         }
-        return False;
+        return false;
     }
 
     /** Vrne število elementov v zbirki. */
@@ -110,7 +110,7 @@ public class ArrayStack<T> implements Stack<T> {
             throw new CollectionException("sklad je prazen");
         }
         size--;
-        T vrh = elemnti[size];
+        T vrh = elementi[size];
         elementi[size]= null;
         return vrh;
 
@@ -118,7 +118,6 @@ public class ArrayStack<T> implements Stack<T> {
 
     /** Vrne vrh sklada brez odstranitve. Če je sklad prazen, sproži CollectionException. */
     public T top() throws CollectionException {
-        public T pop() throws CollectionException {
         if(isEmpty()){
             throw new CollectionException("sklad je prazen");
         }
@@ -128,4 +127,4 @@ public class ArrayStack<T> implements Stack<T> {
     }
 
     }
-}
+
