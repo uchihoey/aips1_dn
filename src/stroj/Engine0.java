@@ -142,6 +142,7 @@ public class Engine0 {
                 } else {
                     stack.push("0");
                 }
+                return true;
             }
             case ">": {
                 int y = popInt(), x = popInt();
@@ -150,6 +151,7 @@ public class Engine0 {
                 } else {
                     stack.push("0");
                 }
+                return true;
             }
             case "<=": {
                 int y = popInt(), x = popInt();
@@ -158,6 +160,7 @@ public class Engine0 {
                 } else {
                     stack.push("0");
                 }
+                return true;
             }
             case ">=": {
                 int y = popInt(), x = popInt();
@@ -166,6 +169,7 @@ public class Engine0 {
                 } else {
                     stack.push("0");
                 }
+                return true;
             }
             case "==": {
                 int y = popInt(), x = popInt();
@@ -174,6 +178,7 @@ public class Engine0 {
                 } else {
                     stack.push("0");
                 }
+                return true;
             }
             case "not": {
                 int x = popInt();
@@ -182,13 +187,14 @@ public class Engine0 {
                 } else {
                     stack.push("0");
                 }
+                return true;
             }
             case "spc": {
-                stack.push(" ");
+                System.out.print(" ");
                 return true;
             }
             case "nl": {
-                stack.push("\n");
+                System.out.println();
                 return true;
             }
             case "echo": {
